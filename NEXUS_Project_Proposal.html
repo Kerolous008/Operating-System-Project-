@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS | Project Proposal</title>
+<style>
+:root{--bg:#07111b;--panel:rgba(19,39,55,.78);--line:rgba(148,190,210,.22);--text:#eaf5fb;--muted:#9bb4c3;--cyan:#67e8f9;--blue:#60a5fa;--green:#6ee7b7;--gold:#fbbf24}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(circle at 10% 0%,#16344a 0,transparent 35%),radial-gradient(circle at 90% 10%,#1b2850 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px} .hero{padding:54px 42px 38px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(20,52,72,.9),rgba(15,25,45,.88));box-shadow:0 25px 80px #0008;position:relative;overflow:hidden}
+.kicker{color:var(--cyan);letter-spacing:.2em;font-size:12px;font-weight:800} h1{font-size:clamp(42px,7vw,76px);line-height:1;margin:15px 0 12px;letter-spacing:-.05em} h1 span{color:var(--cyan)} .subtitle{font-size:20px;color:#c3d8e4;max-width:760px} .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px} .chip{border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:#d8f5ff;background:#ffffff08;font-size:13px}
+section{margin-top:32px} h2{font-size:28px;letter-spacing:-.02em;margin:0 0 14px} h3{font-size:18px;margin:0 0 8px;color:#e8f8ff} p{color:#c1d2dc;margin:8px 0 14px} .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(18px);box-shadow:0 12px 35px #0003} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .visual{width:100%;display:block;border-radius:18px;border:1px solid var(--line);overflow:hidden} .tag{font-size:12px;color:var(--cyan);font-weight:800;letter-spacing:.12em} ul{padding-left:20px;color:#c1d2dc} li{margin:6px 0} .metric{font-size:30px;font-weight:800;color:var(--cyan)} .muted{color:var(--muted);font-size:14px} table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{color:var(--cyan);font-weight:700} .flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0} .node{padding:13px 17px;border:1px solid var(--line);border-radius:13px;background:#ffffff09;text-align:center;min-width:145px} .arrow{color:var(--cyan);font-size:22px} .callout{border-left:3px solid var(--cyan);padding:12px 16px;background:#67e8f90c;border-radius:0 12px 12px 0;color:#d8edf5} .footer{margin-top:38px;padding:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px} .pagebreak{height:1px;margin:34px 0;background:var(--line)}
+@media(max-width:760px){.grid,.three{grid-template-columns:1fr}.hero{padding:34px 23px}.wrap{padding:14px}}
+@media print{body{background:#07111b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:10mm}.hero,.card{break-inside:avoid}section{break-inside:avoid}}
+</style></head>
+<body><main class="wrap">
+<header class="hero">
+<div class="kicker">OPERATING SYSTEMS · CHAPTER 4 PROJECT PROPOSAL</div>
+<h1>NEXUS<span>.</span></h1>
+<div class="subtitle">Autonomous Warehouse Simulator — a visual, interactive warehouse world powered by a Java and C multithreading performance study.</div>
+<div class="chips"><span class="chip">3D World + 2.5D View</span><span class="chip">Autonomous Robot Fleet</span><span class="chip">Java Threads</span><span class="chip">POSIX Pthreads</span><span class="chip">Performance Benchmarking</span></div>
+</header>
+
+<section><h2>01 / The Concept</h2><div class="card">
+<p><b>NEXUS</b> is a desktop-style web application that simulates an automated warehouse. Mobile robots receive picking tasks, travel through aisles, collect items from shelves, and deliver them to packing stations while avoiding blocked cells and other robots.</p>
+<p>The user can configure the warehouse, create orders, run the simulation, inspect robot activity, and compare how the same workload performs in sequential and multithreaded implementations written independently in Java and C.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081521"/><stop offset="1" stop-color="#142c3c"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#29465a"/><stop offset="1" stop-color="#172c3c"/></linearGradient>
+ <linearGradient id="cyan"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="560" rx="28" fill="url(#bg)"/>
+<path d="M140 130 L600 35 L1060 130 L1060 420 L600 525 L140 420Z" fill="url(#floor)" stroke="#4b7186" stroke-width="3"/>
+<!-- grid -->
+<g stroke="#456579" opacity=".45" stroke-width="2">
+<path d="M232 149L232 441M324 130L324 462M416 111L416 483M508 92L508 504M692 92L692 504M784 111L784 483M876 130L876 462M968 149L968 441"/>
+<path d="M186 228L600 135L1014 228M163 310L600 218L1037 310M140 393L600 300L1060 393"/>
+</g>
+<!-- shelves -->
+<g stroke="#8ca9b8" stroke-width="5" fill="#31566b">
+<path d="M245 175l145-30 0 150-145 31z"/><path d="M270 194l95-20v34l-95 20z" fill="#d97706"/><path d="M270 242l95-20v34l-95 20z" fill="#0e7490"/>
+<path d="M810 145l145 30v150l-145-31z"/><path d="M835 174l95 20v34l-95-20z" fill="#d97706"/><path d="M835 222l95 20v34l-95-20z" fill="#0e7490"/>
+<path d="M430 340l120-25v95l-120 25z"/><path d="M452 350l75-15v25l-75 15z" fill="#d97706"/>
+<path d="M650 315l120 25v95l-120-25z"/><path d="M672 345l75 15v25l-75-15z" fill="#0e7490"/>
+</g>
+<!-- paths -->
+<g fill="none" stroke="#22d3ee" stroke-width="5" stroke-dasharray="12 12" opacity=".9" filter="url(#glow)">
+<path d="M310 300L440 270L580 305L740 265L890 300"/>
+<path d="M580 305L600 420L760 450"/>
+</g>
+<!-- robots -->
+<g filter="url(#glow)">
+<g transform="translate(440 265)"><rect x="-28" y="-18" width="56" height="36" rx="10" fill="#0891b2" stroke="#a5f3fc" stroke-width="3"/><circle cx="-15" cy="20" r="7" fill="#dbeafe"/><circle cx="15" cy="20" r="7" fill="#dbeafe"/><circle cx="0" cy="-2" r="7" fill="#e0f2fe"/></g>
+<g transform="translate(740 265)"><rect x="-28" y="-18" width="56" height="36" rx="10" fill="#7c3aed" stroke="#ddd6fe" stroke-width="3"/><circle cx="-15" cy="20" r="7" fill="#dbeafe"/><circle cx="15" cy="20" r="7" fill="#dbeafe"/><circle cx="0" cy="-2" r="7" fill="#e0f2fe"/></g>
+<g transform="translate(600 420)"><rect x="-28" y="-18" width="56" height="36" rx="10" fill="#ea580c" stroke="#fed7aa" stroke-width="3"/><circle cx="-15" cy="20" r="7" fill="#dbeafe"/><circle cx="15" cy="20" r="7" fill="#dbeafe"/><circle cx="0" cy="-2" r="7" fill="#e0f2fe"/></g>
+</g>
+<g font-family="Arial" fill="#e2f7ff"><text x="48" y="62" font-size="27" font-weight="700">NEXUS / LIVE WAREHOUSE</text><text x="50" y="94" font-size="16" fill="#8fb6c8">AUTONOMOUS FLEET SIMULATION</text>
+<text x="875" y="65" font-size="17" fill="#67e8f9">3D WORLD · ISOMETRIC VIEW</text></g>
+<g font-family="Arial" font-size="16" fill="#d8edf5"><rect x="55" y="455" width="235" height="68" rx="14" fill="#102536" stroke="#426579"/><text x="75" y="482">ACTIVE ROBOTS</text><text x="75" y="510" font-size="25" font-weight="700" fill="#67e8f9">12 / 12</text>
+<rect x="315" y="455" width="235" height="68" rx="14" fill="#102536" stroke="#426579"/><text x="335" y="482">ORDERS IN QUEUE</text><text x="335" y="510" font-size="25" font-weight="700" fill="#fbbf24">28</text>
+<rect x="575" y="455" width="235" height="68" rx="14" fill="#102536" stroke="#426579"/><text x="595" y="482">COMPLETED</text><text x="595" y="510" font-size="25" font-weight="700" fill="#86efac">146</text>
+<rect x="835" y="455" width="310" height="68" rx="14" fill="#102536" stroke="#426579"/><text x="855" y="482">SIMULATION STATUS</text><text x="855" y="510" font-size="25" font-weight="700" fill="#86efac">RUNNING</text></g>
+</svg>
+<div class="callout"><b>Important:</b> This is a controlled educational simulation, not a production warehouse control system. Its purpose is to demonstrate concurrency, workload division, synchronization, correctness, and performance.</div>
+</div></section>
+
+<section><h2>02 / Main Features</h2><div class="grid">
+<div class="card"><div class="tag">WORLD & SETUP</div><h3>Warehouse Builder</h3><ul><li>Configurable grid size and aisle layout.</li><li>Add shelves, charging points, and packing stations.</li><li>Choose robot count and order volume.</li><li>Generate repeatable test scenarios using a fixed seed.</li></ul></div>
+<div class="card"><div class="tag">LIVE SIMULATION</div><h3>Autonomous Robot Fleet</h3><ul><li>Robots move between shelves and stations.</li><li>Task assignment and order queue.</li><li>Path planning on a grid.</li><li>Collision avoidance and blocked-cell handling.</li><li>Robot states: idle, moving, picking, delivering, waiting.</li></ul></div>
+<div class="card"><div class="tag">VISUAL EXPERIENCE</div><h3>3D / 2.5D Camera</h3><ul><li>Full 3D scene with shelves, robots, floor, and stations.</li><li>Free orbit, zoom, and pan in 3D mode.</li><li>Isometric fixed camera in 2.5D mode.</li><li>Follow-robot camera and cinematic transition (stretch feature).</li></ul></div>
+<div class="card"><div class="tag">ANALYTICS</div><h3>Operations Dashboard</h3><ul><li>Active robots and completed orders.</li><li>Queue size, average task time, and throughput.</li><li>Robot status and route overlays.</li><li>Congestion heatmap and event log.</li></ul></div>
+<div class="card"><div class="tag">OS LAB</div><h3>Multithreading Lab</h3><ul><li>Sequential baseline.</li><li>Java multithreading using Java Threads.</li><li>C multithreading using POSIX Pthreads.</li><li>At least 2-thread and 4-thread configurations.</li><li>Same input and same simulation rules for every run.</li></ul></div>
+<div class="card"><div class="tag">RESULTS</div><h3>Benchmark & Comparison</h3><ul><li>Execution time and repeated-run averages.</li><li>Speedup and parallel efficiency.</li><li>Java vs C comparison charts.</li><li>Correctness validation and Amdahl’s Law analysis.</li><li>Exportable results for the project report.</li></ul></div>
+</div></section>
+
+<section><h2>03 / User Experience & Screens</h2><div class="grid">
+<div class="card"><h3>Overview</h3><p>At-a-glance operational metrics, simulation status, recent events, and quick actions.</p><div class="metric">12 / 12</div><div class="muted">Illustrative active robot metric — not measured output.</div></div>
+<div class="card"><h3>Simulation Studio</h3><p>Central interactive warehouse scene. Users start, pause, reset, adjust simulation speed, and switch camera modes.</p><div class="chips"><span class="chip">Start / Pause</span><span class="chip">Reset</span><span class="chip">Speed ×1 / ×2 / ×4</span><span class="chip">3D ↔ 2.5D</span></div></div>
+<div class="card"><h3>Fleet & Orders</h3><p>Robot list with current task, state, battery (optional simulated value), destination, and assigned order.</p></div>
+<div class="card"><h3>Performance Lab</h3><p>Select language, execution mode, thread count, and workload size. Show measured output only after a run completes.</p></div>
+</div></section>
+
+<section><h2>04 / Technical Architecture</h2><div class="card">
+<p>The visual layer is separated from the simulation and benchmark engines. This keeps graphics work from contaminating Java/C execution-time measurements.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620">
+<rect width="1100" height="620" rx="24" fill="#0b1723"/>
+<g font-family="Arial" text-anchor="middle">
+<rect x="300" y="35" width="500" height="90" rx="18" fill="#163246" stroke="#22d3ee" stroke-width="2"/>
+<text x="550" y="72" fill="#e6f8ff" font-size="25" font-weight="bold">React + React Three Fiber</text><text x="550" y="101" fill="#9bc4d4" font-size="17">Glass UI · 3D Scene · Camera Modes · Charts</text>
+<path d="M550 125V170" stroke="#67e8f9" stroke-width="4"/><path d="M540 160L550 175L560 160" fill="none" stroke="#67e8f9" stroke-width="4"/>
+<rect x="300" y="180" width="500" height="85" rx="18" fill="#26324a" stroke="#818cf8" stroke-width="2"/>
+<text x="550" y="216" fill="#eef2ff" font-size="25" font-weight="bold">Node.js Controller</text><text x="550" y="244" fill="#c7cce7" font-size="17">Run processes · Pass configuration · Collect results</text>
+<path d="M550 265V310M550 310H275V345M550 310H825V345" fill="none" stroke="#a5b4fc" stroke-width="4"/>
+<rect x="55" y="350" width="440" height="115" rx="18" fill="#123b38" stroke="#34d399" stroke-width="2"/>
+<text x="275" y="390" fill="#ecfdf5" font-size="29" font-weight="bold">JAVA ENGINE</text><text x="275" y="423" fill="#a7f3d0" font-size="18">Sequential + Java Threads</text><text x="275" y="448" fill="#a7f3d0" font-size="16">Same workload / same rules</text>
+<rect x="605" y="350" width="440" height="115" rx="18" fill="#3a2c18" stroke="#fbbf24" stroke-width="2"/>
+<text x="825" y="390" fill="#fffbeb" font-size="29" font-weight="bold">C ENGINE</text><text x="825" y="423" fill="#fde68a" font-size="18">Sequential + POSIX Pthreads</text><text x="825" y="448" fill="#fde68a" font-size="16">Same workload / same rules</text>
+<path d="M275 465V505H550M825 465V505H550V525" fill="none" stroke="#94a3b8" stroke-width="4"/>
+<rect x="260" y="530" width="580" height="65" rx="16" fill="#263344" stroke="#94a3b8" stroke-width="2"/>
+<text x="550" y="570" fill="#f1f5f9" font-size="23" font-weight="bold">Benchmark & Results</text>
+</g></svg>
+<div class="grid">
+<div><h3>Frontend</h3><ul><li>React + TypeScript</li><li>React Three Fiber + Three.js</li><li>Tailwind CSS (or CSS Modules)</li><li>Recharts for analytics</li></ul></div>
+<div><h3>Controller</h3><ul><li>Node.js + Express</li><li>Spawn Java and C executables as child processes</li><li>JSON input/output contract</li><li>WebSocket or Server-Sent Events for live visual updates (optional)</li></ul></div>
+<div><h3>Java Engine</h3><ul><li>Java sequential implementation</li><li>Java Threads / ExecutorService</li><li>Explicit synchronization where shared state is used</li></ul></div>
+<div><h3>C Engine</h3><ul><li>C sequential implementation</li><li>POSIX Pthreads</li><li>Mutexes/barriers as needed</li></ul></div>
+</div>
+</div></section>
+
+<section><h2>05 / Simulation & Work Division</h2><div class="card">
+<p><b>Proposed workload:</b> each simulation tick updates robot decisions and movement over a common warehouse state. A parallel implementation divides independent robot-update work into chunks across worker threads. A synchronization point ensures all workers finish a tick before the next state is committed.</p>
+<table><tr><th>Configuration</th><th>Work distribution</th><th>Purpose</th></tr>
+<tr><td>Sequential</td><td>One execution path processes the full workload.</td><td>Baseline measurement.</td></tr>
+<tr><td>2 threads</td><td>Split eligible update tasks into two chunks.</td><td>First parallel comparison.</td></tr>
+<tr><td>4 threads</td><td>Split eligible update tasks into four chunks.</td><td>Observe scaling and overhead.</td></tr></table>
+<p class="muted">Implementation note: do not let multiple threads modify shared robot positions or the same grid cells without a defined ownership/synchronization strategy. A safe design is to calculate next-state data separately, then merge/commit it at a barrier. Conflict resolution must be deterministic so all versions produce equivalent results.</p>
+</div></section>
+
+<section><h2>06 / Benchmark Methodology</h2><div class="card">
+<div class="three">
+<div><div class="tag">MEASURE</div><div class="metric">Time</div><p class="muted">Use a monotonic high-resolution timer. Exclude UI rendering, process startup, and file I/O from the core benchmark where possible.</p></div>
+<div><div class="tag">COMPARE</div><div class="metric">Speedup</div><p class="muted">Sequential execution time divided by parallel execution time.</p></div>
+<div><div class="tag">EVALUATE</div><div class="metric">Efficiency</div><p class="muted">Speedup divided by thread count, multiplied by 100%.</p></div>
+</div>
+<table><tr><th>Test</th><th>Language</th><th>Mode</th><th>Workers</th></tr>
+<tr><td>1</td><td>Java</td><td>Sequential</td><td>1</td></tr><tr><td>2</td><td>Java</td><td>Parallel</td><td>2</td></tr><tr><td>3</td><td>Java</td><td>Parallel</td><td>4</td></tr><tr><td>4</td><td>C</td><td>Sequential</td><td>1</td></tr><tr><td>5</td><td>C</td><td>Parallel</td><td>2</td></tr><tr><td>6</td><td>C</td><td>Parallel</td><td>4</td></tr></table>
+<p><b>Formulae</b></p><p>Speedup = Sequential Time ÷ Parallel Time</p><p>Efficiency = (Speedup ÷ Number of Threads) × 100%</p>
+<p><b>Amdahl’s Law:</b> estimate the theoretical speedup limit using the serial fraction of the workload, then explain why real measurements differ due to synchronization, scheduling, memory access, and workload imbalance.</p>
+</div></section>
+
+<section><h2>07 / Scope: Must-Have vs Stretch</h2><div class="grid">
+<div class="card"><h3 style="color:var(--green)">Must-have for submission</h3><ul><li>Small-to-medium 2D grid simulation displayed in 3D.</li><li>Robots, shelves, stations, and order tasks.</li><li>Deterministic scenario and identical input across languages.</li><li>Sequential + multithreaded Java and C.</li><li>2-thread and 4-thread tests.</li><li>Timing, speedup, efficiency, graphs, correctness, Amdahl’s Law.</li><li>Basic React control panel and 3D/2.5D camera switch.</li></ul></div>
+<div class="card"><h3 style="color:var(--gold)">Stretch goals if time allows</h3><ul><li>Detailed robot 3D models and animations.</li><li>Cinematic follow camera.</li><li>Advanced path optimization.</li><li>Multiple warehouse maps and scenario editor.</li><li>Replay timeline and downloadable benchmark report.</li><li>Live event streaming from engine to UI.</li></ul></div>
+</div>
+</section>
+
+<section><h2>08 / Development Plan</h2><div class="card"><table><tr><th>Phase</th><th>Deliverable</th><th>Acceptance check</th></tr>
+<tr><td>1. Agree & design</td><td>Approve scope, rules, input/output format.</td><td>Team and lecturer agree on proposal.</td></tr>
+<tr><td>2. Core simulation</td><td>Grid, robots, tasks, movement, deterministic scenario.</td><td>Sequential version produces valid results.</td></tr>
+<tr><td>3. Java & C engines</td><td>Sequential and parallel versions in both languages.</td><td>Outputs match for same test cases.</td></tr>
+<tr><td>4. Benchmarking</td><td>Timing, 2/4 threads, calculations, graphs.</td><td>Repeatable measurements and report evidence.</td></tr>
+<tr><td>5. Visual frontend</td><td>3D warehouse, camera toggle, controls, dashboard.</td><td>UI accurately reflects engine state.</td></tr>
+<tr><td>6. Final validation</td><td>Report, screenshots, demo, source code.</td><td>All project requirements covered.</td></tr></table></div></section>
+
+<section><h2>09 / Risks & Design Decisions</h2><div class="card"><ul>
+<li><b>Concurrency correctness:</b> shared grid and robot state can cause race conditions. Define ownership, next-state buffers, and synchronization.</li>
+<li><b>Fair comparison:</b> benchmark the same algorithm, scenario, workload, and stopping condition in Java and C.</li>
+<li><b>Graphics overhead:</b> measure the engine separately from browser rendering and controller overhead.</li>
+<li><b>Over-scoping:</b> build a convincing small simulation first; add advanced visuals only after the required benchmark works.</li>
+<li><b>Thread scaling:</b> more threads do not guarantee faster execution. Small workloads may be slower due to overhead; this is a useful result to explain.</li>
+</ul><div class="callout"><b>Key project principle:</b> NEXUS is an Operating Systems multithreading project first, and a polished warehouse visualization second. The UI demonstrates the work; it must not replace the measured Java/C implementation.</div></div></section>
+
+<section><h2>10 / Original Course Requirements Checklist</h2><div class="card"><ul>
+<li>☐ Short project description and why multithreading helps.</li>
+<li>☐ Sequential version.</li><li>☐ Java multithreaded version using Java Threads.</li>
+<li>☐ C multithreaded version using POSIX Pthreads.</li><li>☐ Same input and same task in both languages.</li>
+<li>☐ At least two thread configurations (2 and 4).</li><li>☐ Execution-time measurements.</li><li>☐ Correctness check and matching outputs.</li>
+<li>☐ Explain work division and shared-data handling.</li><li>☐ Speedup, efficiency, performance graphs, Amdahl’s Law.</li>
+<li>☐ Project proposal, source code, results, and final report.</li>
+</ul><p class="muted">A GUI is optional in the course brief; a command-line application is acceptable. The proposed GUI is an enhancement, not a replacement for any required engine work.</p></div></section>
+
+<footer class="footer">NEXUS · Autonomous Warehouse Simulator · Team discussion draft · Version 1.0<br>Prepared as a proposed project direction. Final scope, algorithms, and technology choices should be confirmed by the team and lecturer before implementation.</footer>
+</main></body></html>

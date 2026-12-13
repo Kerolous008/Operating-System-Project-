@@ -1,0 +1,25 @@
+{
+  "name": "robo360way-controller",
+  "version": "1.0.0",
+  "description": "Robo360Way Node.js WebSocket Controller for 360-degree omnidirectional robot control and telemetry routing",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "robo360way",
+    "robotics",
+    "websocket",
+    "controller",
+    "nodejs"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
